@@ -2,7 +2,7 @@
 class Prtui < Formula
   desc "Terminal UI for reviewing GitHub and GitLab changes"
   homepage "https://github.com/tale/prtui"
-  version "0.4.1"
+  version "0.5.0"
   license "MIT"
 
   # The repo is public now, so HEAD needs no key: plain HTTPS works
@@ -14,23 +14,23 @@ class Prtui < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/tale/prtui/releases/download/v0.4.1/prtui-v0.4.1-aarch64-apple-darwin.tar.gz"
-      sha256 "3f6181076dc464adfba89644349386fee15814995d1ff3d9b75aa54bee24950b"
+      url "https://github.com/tale/prtui/releases/download/v0.5.0/prtui-v0.5.0-aarch64-apple-darwin.tar.gz"
+      sha256 "00d00b0bb7a1ea8e1911204099d3247eb458303c6d2cf224735b8452304220c5"
     end
     on_intel do
-      url "https://github.com/tale/prtui/releases/download/v0.4.1/prtui-v0.4.1-x86_64-apple-darwin.tar.gz"
-      sha256 "e1b8e00e9aaff74a2cf893677e3feda290cc9cbae493ff407f65d34adf7ec5a2"
+      url "https://github.com/tale/prtui/releases/download/v0.5.0/prtui-v0.5.0-x86_64-apple-darwin.tar.gz"
+      sha256 "63b69f82699e533c34440452c1806f2231713b879239fdb74cd653b2fdac011c"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/tale/prtui/releases/download/v0.4.1/prtui-v0.4.1-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "4cda3292d0d4c89760abf37e77c56f8d76dc19a53172ea3cec9be5358e6c29a0"
+      url "https://github.com/tale/prtui/releases/download/v0.5.0/prtui-v0.5.0-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "7d109d372935ce393dd87e7bb20b2937632fc33fd4b016aa12c91d74eada417a"
     end
     on_intel do
-      url "https://github.com/tale/prtui/releases/download/v0.4.1/prtui-v0.4.1-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "ba4ef1b7fd38d31acd4208a4a37289f95a18a97d5358a8a6646b47cb2caaf872"
+      url "https://github.com/tale/prtui/releases/download/v0.5.0/prtui-v0.5.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "f117d9e4eab8b0798b43c0a3e4eb846b46e46467abcad2f2326eea8a49675496"
     end
   end
 
