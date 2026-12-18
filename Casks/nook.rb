@@ -1,8 +1,8 @@
 cask "nook" do
-  version "0.1.0"
-  sha256 "c2f582672972505366ec6ded27c30d2fc130f72e240c8d8b71bc5ef88b5a1052"
+  version "0.2.0"
+  sha256 "334742f64a5645437c038891ab5b5b7deef17b27c21b08d96175a4ba71e7aeb8"
 
-  url "https://github.com/tale/nook/releases/download/v0.1.0/nook-v0.1.0-aarch64-macos.zip"
+  url "https://github.com/tale/nook/releases/download/v0.2.0/nook-v0.2.0-aarch64-macos.zip"
   name "Nook"
   desc "Minimal BSP tiling window manager"
   homepage "https://github.com/tale/nook"
