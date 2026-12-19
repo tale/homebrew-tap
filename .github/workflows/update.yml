@@ -1,0 +1,67 @@
+name: Update
+
+# Each package's release workflow runs this for its package once its assets
+# are published; the daily run catches any it missed.
+on:
+  workflow_dispatch:
+    inputs:
+      package:
+        description: Package to update, or every package when empty
+        required: false
+  schedule:
+    - cron: "17 6 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mint a token
+        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        id: app
+        with:
+          client-id: "Iv23liki4UCydzX0wo2N"
+          private-key: ${{ secrets.TALE_APP_PRIVATE_KEY }}
+
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          token: ${{ steps.app.outputs.token }}
+
+      # GitHub only attributes a commit to the app when the address carries
+      # the bot account's own numeric id, which is not the app id.
+      - name: Configure git identity
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          SLUG: ${{ steps.app.outputs.app-slug }}
+        run: |
+          bot_id=$(gh api "/users/$SLUG[bot]" --jq .id)
+          git config user.name "$SLUG[bot]"
+          git config user.email "$bot_id+$SLUG[bot]@users.noreply.github.com"
+
+      - name: prtui
+        if: contains(fromJSON('["", "prtui"]'), inputs.package)
+        uses: ./.github/actions/bump
+        with:
+          repository: tale/prtui
+          path: Formula/prtui.rb
+
+      - name: nook
+        if: contains(fromJSON('["", "nook"]'), inputs.package)
+        uses: ./.github/actions/bump
+        with:
+          repository: tale/nook
+          path: Casks/nook.rb
+
+      - name: united-bar
+        if: contains(fromJSON('["", "united-bar"]'), inputs.package)
+        uses: ./.github/actions/bump
+        with:
+          repository: tale/united-bar
+          path: Casks/united-bar.rb

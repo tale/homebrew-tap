@@ -1,0 +1,42 @@
+name: Bump
+description: >-
+  Regenerate a formula or cask from its template and the latest release of
+  its repository, committing and pushing only when the file changed. Expects
+  a checkout that can push and a configured git identity.
+
+inputs:
+  repository:
+    description: Upstream repository, such as tale/nook
+    required: true
+  path:
+    description: File to write, such as Casks/nook.rb; its template lives under templates/
+    required: true
+  token:
+    description: Token that can read the upstream releases
+    default: ${{ github.token }}
+
+runs:
+  using: composite
+  steps:
+    - name: Render ${{ inputs.path }}
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+        REPOSITORY: ${{ inputs.repository }}
+        FILE: ${{ inputs.path }}
+      run: |
+        set -euo pipefail
+
+        tag=$(gh release view --repo "$REPOSITORY" --json tagName --jq .tagName)
+        ruby "$GITHUB_ACTION_PATH/render.rb" "$REPOSITORY" "$tag" "templates/$FILE" "$FILE"
+        ruby -c "$FILE" > /dev/null
+
+        if git diff --quiet -- "$FILE"; then
+          echo "$FILE already matches $tag"
+          exit 0
+        fi
+
+        git add "$FILE"
+        git commit -qm "$(basename "$FILE" .rb) ${tag#v}"
+        git pull -q --rebase
+        git push -q
