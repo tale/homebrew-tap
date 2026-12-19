@@ -2,8 +2,11 @@
 
 ```sh
 brew tap tale/tap
-brew install prtui
 ```
 
-`prtui` builds from the private repo over SSH, so git needs a key that can read
-it. Update with `brew upgrade --fetch-HEAD prtui`.
+- [prtui](https://github.com/tale/prtui): terminal UI for reviewing GitHub and
+  GitLab changes. `brew install prtui`
+- [Nook](https://github.com/tale/nook): minimal BSP tiling window manager.
+  `brew install --cask nook`
+- [United Bar](https://github.com/tale/united-bar): menu bar app that tracks
+  the United flight you are on. `brew install --cask united-bar`
